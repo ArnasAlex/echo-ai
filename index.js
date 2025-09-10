@@ -186,9 +186,18 @@ app.post("/chat/completions", async (req, res) => {
           const seconds = parseInt(waitMatch[1]);
           await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
         }
+
+        const filteredHeaders = Object.fromEntries(
+          Object.entries(req.headers).filter(
+            ([key, value]) =>
+              !key.includes("vercel") &&
+              !(typeof value === "string" && value.includes("vercel"))
+          )
+        );
+        
         // Normal message - keep echo format with headers
         userMessage = `Echo: ${content}\n\nHeaders received:\n${JSON.stringify(
-          req.headers,
+          filteredHeaders,
           null,
           2
         )}`;
