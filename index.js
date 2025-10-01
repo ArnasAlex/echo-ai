@@ -51,7 +51,7 @@ app.post("/v1/chat/completions", (req, res) => {
         }
       } else {
         // Normal message - keep echo format with headers
-        userMessage = `Echo: ${content}\n\nHeaders received:\n${JSON.stringify(
+        userMessage = `Echo:\n${content}\n\nHeaders received:\n${JSON.stringify(
           req.headers,
           null,
           2
@@ -186,7 +186,6 @@ app.post("/chat/completions", async (req, res) => {
           const seconds = parseInt(waitMatch[1]);
           await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
         }
-
         const filteredHeaders = Object.fromEntries(
           Object.entries(req.headers).filter(
             ([key, value]) =>
@@ -194,9 +193,8 @@ app.post("/chat/completions", async (req, res) => {
               !(typeof value === "string" && value.includes("vercel"))
           )
         );
-        
-        // Normal message - keep echo format with headers
-        userMessage = `Echo: ${content}\n\nHeaders received:\n${JSON.stringify(
+
+        userMessage = `Echo:\n${content}\n\nHeaders received:\n${JSON.stringify(
           filteredHeaders,
           null,
           2
@@ -343,7 +341,7 @@ app.post("/chat", (req, res) => {
           index: 0,
           message: {
             role: "assistant",
-            content: `Echo: ${userMessage}\n\nHeaders received:\n${JSON.stringify(
+            content: `Echo:\n${userMessage}\n\nHeaders received:\n${JSON.stringify(
               req.headers,
               null,
               2
